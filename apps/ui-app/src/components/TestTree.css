@@ -1,0 +1,168 @@
+.test-tree-container {
+  width: 100%;
+}
+
+.all-tests-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #2d2d30;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.all-tests-tab:hover {
+  background-color: #37373d;
+}
+
+.all-tests-tab.selected {
+  background-color: #094771;
+  border-left: 3px solid #4fc1ff;
+  padding-left: 9px;
+}
+
+.all-tests-tab.selected:hover {
+  background-color: #0d5a8a;
+}
+
+.tab-name {
+  flex: 1;
+}
+
+.empty-state {
+  padding: 16px;
+  text-align: center;
+  color: #858585;
+  font-size: 12px;
+}
+
+.file-node {
+  margin-bottom: 4px;
+}
+
+.file-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  background-color: #2d2d30;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+.file-header:hover {
+  background-color: #37373d;
+}
+
+.file-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-count {
+  font-size: 11px;
+  color: #858585;
+}
+
+.test-list {
+  padding-left: 20px;
+  margin-top: 2px;
+}
+
+.test-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 3px;
+  transition: background-color 0.15s;
+  cursor: pointer;
+}
+
+.test-node:hover {
+  background-color: #2d2d30;
+}
+
+.test-node.selected {
+  background-color: #094771;
+  border-left: 3px solid #4fc1ff;
+  padding-left: 9px;
+}
+
+.test-node.selected:hover {
+  background-color: #0d5a8a;
+}
+
+.test-node.status-failed {
+  background-color: #2d1e1e;
+}
+
+.test-node.status-failed:hover {
+  background-color: #3d2525;
+}
+
+.test-node.status-failed.selected {
+  background-color: #4a2020;
+}
+
+.test-node.status-failed.selected:hover {
+  background-color: #5a2828;
+}
+
+.test-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.test-duration {
+  font-size: 11px;
+  color: #858585;
+}
+
+.status-icon {
+  width: 14px;
+  text-align: center;
+}
+
+.status-passed .status-icon {
+  color: #4ec9b0;
+}
+
+.status-failed .status-icon {
+  color: #f48771;
+}
+
+.status-skipped .status-icon {
+  color: #dcdcaa;
+}
+
+.status-running .status-icon {
+  color: #4fc1ff;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.status-pending .status-icon {
+  color: #858585;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}

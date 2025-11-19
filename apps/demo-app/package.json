@@ -1,0 +1,14 @@
+{
+  "name": "demo-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve public -p 3000",
+    "test": "../../packages/sentra/dist/cli.js test"
+  },
+  "devDependencies": {
+    "sentra": "workspace:*",
+    "serve": "^14.2.1"
+  }
+}

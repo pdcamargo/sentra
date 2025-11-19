@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .form-group {
+            margin: 20px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #issues {
+            margin-top: 30px;
+        }
+        .issue {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .issue h3 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+        .issue p {
+            margin: 5px 0;
+            color: #6c757d;
+        }
+        .welcome {
+            display: none;
+            color: #28a745;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Issue Tracker</h1>
+
+    <div class="welcome" id="welcome">Welcome back!</div>
+
+    <form id="issueForm">
+        <div class="form-group">
+            <label for="title">Issue Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter issue title" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="4" placeholder="Enter issue description" required></textarea>
+        </div>
+
+        <button type="submit">Create Issue</button>
+    </form>
+
+    <div id="issues">
+        <h2>Issues</h2>
+        <div id="issuesList"></div>
+    </div>
+
+    <script>
+        const issues = [];
+        const form = document.getElementById('issueForm');
+        const issuesList = document.getElementById('issuesList');
+        const welcome = document.getElementById('welcome');
+
+        // Show welcome message
+        setTimeout(() => {
+            welcome.style.display = 'block';
+        }, 100);
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const description = document.getElementById('description').value;
+
+            const issue = {
+                id: Date.now(),
+                title,
+                description,
+                createdAt: new Date().toLocaleString()
+            };
+
+            // Add to beginning of array (newest first)
+            issues.unshift(issue);
+
+            // Reset form
+            form.reset();
+
+            // Render issues
+            renderIssues();
+        });
+
+        function renderIssues() {
+            if (issues.length === 0) {
+                issuesList.innerHTML = '<p>No issues yet. Create one above!</p>';
+                return;
+            }
+
+            issuesList.innerHTML = issues.map(issue => `
+                <div class="issue" data-testid="issue-${issue.id}">
+                    <h3>${issue.title}</h3>
+                    <p>${issue.description}</p>
+                    <p><small>Created: ${issue.createdAt}</small></p>
+                </div>
+            `).join('');
+        }
+
+        // Initial render
+        renderIssues();
+    </script>
+</body>
+</html>
