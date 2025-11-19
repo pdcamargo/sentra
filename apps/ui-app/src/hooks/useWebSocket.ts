@@ -108,10 +108,28 @@ export function useWebSocket(url: string): UseWebSocketReturn {
         duration: event.duration,
       });
     } else if (event.type === 'run:start') {
-      setStats((prev) => ({
-        ...prev,
+      setStats({
+        totalTests: 0,
+        passedTests: 0,
+        failedTests: 0,
+        skippedTests: 0,
         totalFiles: event.totalFiles,
-      }));
+        duration: 0,
+      });
+    } else if (event.type === 'test:end') {
+      setStats((prev) => {
+        const status = event.result?.status;
+        const testDuration = event.result?.duration || 0;
+
+        return {
+          ...prev,
+          totalTests: prev.totalTests + 1,
+          passedTests: prev.passedTests + (status === 'passed' ? 1 : 0),
+          failedTests: prev.failedTests + (status === 'failed' || status === 'timeout' ? 1 : 0),
+          skippedTests: prev.skippedTests + (status === 'skipped' ? 1 : 0),
+          duration: prev.duration + testDuration,
+        };
+      });
     }
   };
 
